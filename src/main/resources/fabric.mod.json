@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "bobbyhive",
+  "version": "${version}",
+  "name": "Bobby Hive",
+  "description": "Shares Bobby's chunk cache between Minecraft clients on the same LAN: real-time sharing, requests for missing chunks around the player, automatic discovery.",
+  "authors": ["sebaplaza"],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/bobby-hive",
+    "sources": "https://github.com/sebaplaza/bobby-hive",
+    "issues": "https://github.com/sebaplaza/bobby-hive/issues"
+  },
+  "license": "LGPL-3.0-or-later",
+  "icon": "assets/bobbyhive/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.sebaplaza.bobbyhive.BobbyHive"],
+    "modmenu": ["io.github.sebaplaza.bobbyhive.HiveModMenu"]
+  },
+  "suggests": {
+    "modmenu": "*",
+    "cloth-config": "*"
+  },
+  "mixins": ["bobbyhive.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "${mc_range}",
+    "bobby": ">=5.2.4 <5.3"
+  }
+}

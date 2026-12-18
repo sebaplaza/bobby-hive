@@ -1,0 +1,12 @@
+{
+  "bobbyhive.config.title": "Bobby Hive",
+  "bobbyhive.config.general": "General",
+  "bobbyhive.config.enabled": "Compartir en LAN",
+  "bobbyhive.config.enabled.tooltip": "Desactivado: no se envía ni se recibe ningún chunk. Bobby sigue funcionando igual.",
+  "bobbyhive.config.radiusFactor": "Radio de petición (x distancia de renderizado)",
+  "bobbyhive.config.radiusFactor.tooltip": "Pide a los otros PCs los chunks que faltan hasta este múltiplo de tu distancia de renderizado.",
+  "bobbyhive.config.sendRate": "Velocidad de envío (chunks/s por PC)",
+  "bobbyhive.config.sendRate.tooltip": "Máximo de chunks por segundo enviados a un PC que los pide. Bájalo si el juego va lento.",
+  "bobbyhive.config.shareRate": "Velocidad en tiempo real (chunks/s)",
+  "bobbyhive.config.shareRate.tooltip": "Máximo de chunks por segundo compartidos a medida que llegan del servidor."
+}

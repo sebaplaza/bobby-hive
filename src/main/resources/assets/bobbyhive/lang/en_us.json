@@ -1,0 +1,12 @@
+{
+  "bobbyhive.config.title": "Bobby Hive",
+  "bobbyhive.config.general": "General",
+  "bobbyhive.config.enabled": "LAN sharing",
+  "bobbyhive.config.enabled.tooltip": "Off: no chunk goes to or comes from the other PCs. Bobby keeps working as usual.",
+  "bobbyhive.config.radiusFactor": "Request radius (x render distance)",
+  "bobbyhive.config.radiusFactor.tooltip": "Asks the other PCs for the missing chunks up to this many times your render distance.",
+  "bobbyhive.config.sendRate": "Send rate (chunks/s per PC)",
+  "bobbyhive.config.sendRate.tooltip": "Maximum chunks per second sent to one PC that asks. Lower it if the game lags.",
+  "bobbyhive.config.shareRate": "Real-time share rate (chunks/s)",
+  "bobbyhive.config.shareRate.tooltip": "Maximum chunks per second shared as the server sends them."
+}
