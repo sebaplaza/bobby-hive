@@ -40,13 +40,11 @@ version. Mod Menu and Cloth Config are optional: they add a settings screen.
 
 | Minecraft | Jar |
 |---|---|
-| 1.21 – 1.21.1 | `bobbyhive-*+mc1.21.jar` |
-| 1.21.2 – 1.21.3 | `bobbyhive-*+mc1.21.2.jar` |
-| 1.21.4 | `bobbyhive-*+mc1.21.4.jar` |
-| 1.21.5 | `bobbyhive-*+mc1.21.5.jar` |
-| 1.21.6 – 1.21.8 | `bobbyhive-*+mc1.21.6.jar` |
-| 1.21.9 – 1.21.10 | `bobbyhive-*+mc1.21.9.jar` |
 | 1.21.11 | `bobbyhive-*+mc1.21.11.jar` |
+| 26.1 – 26.1.2 | `bobbyhive-*+mc26.1.jar` |
+| 26.2 | `bobbyhive-*+mc26.2.jar` |
+| 26.3 | `bobbyhive-*+mc26.3.jar` |
+| 26.4 – 26.4.1 | `bobbyhive-*+mc26.4.jar` |
 
 Your firewall must let through UDP port 25570 (discovery) and incoming TCP on a random port. The game log shows
 the port: `Bobby Hive listens on TCP …`.
@@ -91,7 +89,7 @@ In Mod Menu (needs Cloth Config too), or in `config/bobbyhive.properties`:
 
 ```sh
 ./gradlew build              # Minecraft 1.21.11
-./gradlew build -Pmc=1.21.4  # another group, see versions/
+(cd mc26 && ./gradlew build -Pmc=26.3)  # 26.x: own build, Mojang names, Java 25
 ./build-all.sh               # every group, into dist/
 MODRINTH_TOKEN=… ./publish-all.sh   # upload every group to Modrinth
 ```

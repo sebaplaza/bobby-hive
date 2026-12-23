@@ -1,0 +1,85 @@
+// Build for Minecraft 26.x. Minecraft 26.x is not obfuscated: no Yarn mappings, no remapping, Mojang names.
+// Shares every file of ../src that does not use Minecraft classes. src/ here holds the 26.x copies of the others.
+// Own Gradle wrapper (Loom 1.19 needs Gradle 9.8+): cd mc26 && ./gradlew build -Pmc=26.3 (needs Java 25).
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+    id 'com.modrinth.minotaur' version '2.10.0'
+}
+
+def target = new Properties()
+file("versions/${project.mc}.properties").withInputStream { target.load(it) }
+target.each { k, v -> ext.set(k, v) }
+def root = new Properties()
+file('../gradle.properties').withInputStream { root.load(it) }
+ext.mod_version = root.mod_version
+
+version = "${project.mod_version}+mc${project.mc}"
+group = 'io.github.sebaplaza'
+base { archivesName = 'bobbyhive' }
+
+// Files of ../src/main/java that use Minecraft classes: src/main/java here replaces them.
+def mcSpecific = ['BobbyHive.java', 'HiveConfigScreen.java', 'mixin/FakeChunkStorageMixin.java']
+    .collect { "io/github/sebaplaza/bobbyhive/$it" }
+def sharedSources = tasks.register('sharedSources', Sync) {
+    from('../src/main/java') { exclude mcSpecific }
+    into layout.buildDirectory.dir('shared-src')
+}
+sourceSets {
+    main {
+        java.srcDir(sharedSources)
+        resources.srcDir('../src/main/resources')
+    }
+    test.java.srcDir('../src/test/java')
+}
+
+repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "maven.modrinth:bobby:${project.bobby_version}"
+    // Optional: the settings screen needs both, Bobby Hive works without them.
+    compileOnly("maven.modrinth:cloth-config:${project.cloth_version}") { transitive = false }
+    compileOnly("maven.modrinth:modmenu:${project.modmenu_version}") { transitive = false }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+test { useJUnitPlatform() }
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mc_range', project.mc_range
+    filesMatching('fabric.mod.json') { expand 'version': project.version, 'mc_range': project.mc_range }
+}
+
+// ../publish-all.sh uploads one version per Minecraft group. Needs the MODRINTH_TOKEN environment variable.
+modrinth {
+    token = System.getenv('MODRINTH_TOKEN')
+    projectId = 'bobby-hive'
+    versionNumber = project.version
+    versionName = "Bobby Hive ${project.mod_version} for Minecraft ${project.game_versions.replace(',', ', ')}"
+    versionType = 'beta'
+    uploadFile = jar
+    gameVersions = project.game_versions.split(',').toList()
+    loaders = ['fabric']
+    changelog = file('../CHANGELOG.md').text
+    dependencies {
+        required.project 'bobby'
+        required.project 'fabric-api'
+        optional.project 'modmenu'
+        optional.project 'cloth-config'
+    }
+}
